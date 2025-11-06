@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Priyanka Dravid – HR Portfolio</title>
+  <meta name="description" content="Portfolio website for an HR professional: experience, skills, projects, and contact." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* -----------------------------
+       THEME & TOKENS
+    ------------------------------*/
+    :root {
+      --bg: #0b0c10;           /* dark default; toggled below */
+      --surface: #11131a;
+      --elev: #171926;
+      --text: #eaeef1;
+      --muted: #b6bdc6;
+      --brand: #7c9aff;        /* soft indigo */
+      --brand-2: #8ee0d0;      /* mint */
+      --accent: #ffb86b;       /* warm accent */
+      --ok: #78e08f;
+      --warn: #ffd166;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --gap: 22px;
+      --nav-h: 68px;
+    }
+    html.light {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --elev: #f1f3f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --brand: #4f6df5;
+      --brand-2: #1db9a8;
+      --accent: #ff8a4c;
+      --shadow: 0 10px 30px rgba(16,24,40,.08);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg); color: var(--text); line-height:1.6; letter-spacing:.2px;
+    }
+    a{color:inherit}
+
+    /* Layout */
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    .stack{display:flex;flex-direction:column;gap:var(--gap)}
+
+    /* NAV */
+    .nav{
+      position:sticky;top:0;z-index:50;height:var(--nav-h);
+      backdrop-filter:saturate(140%) blur(10px);
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      border-bottom:1px solid color-mix(in srgb, var(--text) 12%, transparent);
+    }
+    .nav .inner{height:var(--nav-h);display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+    .badge{font-size:12px;padding:4px 8px;border-radius:999px;background:color-mix(in srgb, var(--brand) 18%, transparent);color:var(--brand)}
+    .nav a{opacity:.85;text-decoration:none;margin-left:18px;font-weight:600}
+    .nav a:hover{opacity:1}
+
+    .theme-toggle{display:inline-flex;align-items:center;gap:10px;border:1px solid color-mix(in srgb, var(--text) 14%, transparent);background:var(--surface);padding:8px 12px;border-radius:999px;cursor:pointer;box-shadow:var(--shadow)}
+    .theme-toggle svg{width:18px;height:18px}
+
+    /* HERO */
+    .hero{position:relative;padding:64px 0 40px}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center}
+    .title{font-size:48px;line-height:1.1;margin:0;font-weight:900}
+    .lead{font-size:18px;color:var(--muted);margin-top:8px}
+    .cta{display:flex;gap:14px;margin-top:20px}
+    .btn{padding:12px 18px;border-radius:12px;border:1px solid color-mix(in srgb, var(--text) 14%, transparent);background:var(--surface);text-decoration:none;font-weight:700;box-shadow:var(--shadow)}
+    .btn.primary{background:linear-gradient(135deg, color-mix(in srgb, var(--brand) 75%, transparent), color-mix(in srgb, var(--brand-2) 65%, transparent)); border-color:transparent}
+    .btn:hover{transform:translateY(-2px);transition:.25s ease}
+
+    .hero-card{background:var(--surface);padding:22px;border-radius:var(--radius-xl);border:1px solid color-mix(in srgb, var(--text) 12%, transparent); box-shadow:var(--shadow)}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+    .kpi{background:var(--elev);border:1px solid color-mix(in srgb, var(--text) 10%, transparent);padding:14px;border-radius:12px}
+    .kpi .v{font-size:22px;font-weight:800}
+    .kpi .l{font-size:12px;color:var(--muted)}
+
+    /* SECTION */
+    section{padding:40px 0 12px}
+    .section-title{font-weight:900;font-size:28px;margin-bottom:6px}
+    .section-sub{color:var(--muted);margin:0 0 22px}
+
+    .cards{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+    .card{grid-column:span 4;background:var(--surface);border:1px solid color-mix(in srgb, var(--text) 12%, transparent);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+    .card h3{margin:4px 0 8px}
+    .tag{display:inline-block;font-size:12px;padding:4px 8px;border-radius:999px;margin:3px 6px 0 0;background:color-mix(in srgb, var(--brand) 12%, transparent);color:var(--brand)}
+
+    /* EXPERIENCE TIMELINE */
+    .timeline{position:relative}
+    .timeline:before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:color-mix(in srgb, var(--text) 14%, transparent)}
+    .role{position:relative;padding-left:32px;margin-bottom:22px}
+    .role:before{content:"";position:absolute;left:4px;top:6px;width:12px;height:12px;border-radius:999px;background:var(--brand)}
+    .role h4{margin:0;font-size:18px}
+    .role .meta{font-size:13px;color:var(--muted)}
+    .role ul{margin:8px 0 0 18px}
+
+    /* PROJECTS */
+    .project{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;background:var(--surface);padding:18px;border-radius:16px;border:1px solid color-mix(in srgb, var(--text) 12%, transparent);box-shadow:var(--shadow)}
+    .project img{width:100%;border-radius:12px;border:1px solid color-mix(in srgb, var(--text) 10%, transparent)}
+
+    /* TESTIMONIALS */
+    .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .quote{background:var(--surface);border:1px solid color-mix(in srgb, var(--text) 12%, transparent);padding:18px;border-radius:16px;box-shadow:var(--shadow)}
+    .quote .who{display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--muted)}
+
+    /* CONTACT */
+    .contact-card{background:linear-gradient(135deg, color-mix(in srgb, var(--brand) 18%, transparent), color-mix(in srgb, var(--brand-2) 18%, transparent));border:1px solid color-mix(in srgb, var(--text) 10%, transparent);padding:22px;border-radius:18px;box-shadow:var(--shadow)}
+    .chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface);padding:8px 12px;border-radius:999px;border:1px solid color-mix(in srgb, var(--text) 10%, transparent)}
+
+    /* FOOTER */
+    footer{padding:30px 0 60px;color:var(--muted);font-size:14px}
+
+    /* RESPONSIVE */
+    @media (max-width: 1000px){
+      .hero-grid{grid-template-columns:1fr}
+      .project{grid-template-columns:1fr}
+      .cards .card{grid-column:span 6}
+      .quotes{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      .title{font-size:36px}
+      .kpis{grid-template-columns:1fr 1fr}
+      .cards .card{grid-column:span 12}
+      .quotes{grid-template-columns:1fr}
+    }
+
+    /* ANIMATIONS */
+    .fade-up{opacity:0;transform:translateY(20px);transition:opacity .6s ease, transform .6s ease}
+    .fade-up.reveal{opacity:1;transform:none}
+    .float{animation:float 6s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+    /* Decorative blob */
+    .blob{position:absolute;inset:-80px auto auto 50%;transform:translateX(-50%);width:800px;height:800px;filter:blur(70px);opacity:.25;pointer-events:none;background:radial-gradient(closest-side, color-mix(in srgb, var(--brand) 60%, transparent), transparent 70%), radial-gradient(closest-side, color-mix(in srgb, var(--brand-2) 55%, transparent), transparent 70%)}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container inner">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.77 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" fill="currentColor"/>
+        </svg>
+        <div>
+          <div>Priyanka Dravid</div>
+          <div class="badge">HR Officer • Talent & Culture</div>
+        </div>
+      </div>
+      <div>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span id="themeLabel">Dark</span>
+          <svg id="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+          <svg id="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="blob float" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="fade-up">
+        <h1 class="title">Human-first HR that scales teams and culture</h1>
+        <p class="lead">I’m <strong>Priyanka Dravid</strong>, an HR Officer focused on talent acquisition, employee experience, and policy that supports high-performing teams. I partner with leaders to hire faster, onboard smarter, and keep people engaged.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">Let’s work together</a>
+          <a class="btn" href="#projects">See my work</a>
+        </div>
+      </div>
+      <aside class="hero-card fade-up" style="--delay:.1s">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="chip" title="Location">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Based in India
+          </div>
+          <div class="chip" title="Current role">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            HR Officer
+          </div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="v">320+</div><div class="l">Hires supported</div></div>
+          <div class="kpi"><div class="v">22%</div><div class="l">Time‑to‑hire ↓</div></div>
+          <div class="kpi"><div class="v">92%</div><div class="l">Onboarding CSAT</div></div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main class="container stack">
+    <!-- ABOUT -->
+    <section id="about">
+      <h2 class="section-title">About</h2>
+      <p class="section-sub">I bring structure and empathy to HR. From requisition to retention, I build processes that reduce friction and help people do their best work.</p>
+      <div class="cards">
+        <article class="card fade-up" style="grid-column:span 6">
+          <h3>What I do</h3>
+          <p>Full‑cycle recruitment, offer management, onboarding, HR operations, and employee engagement. Comfortable with data, compliance, and cross‑functional collaboration.</p>
+          <div>
+            <span class="tag">Talent Acquisition</span>
+            <span class="tag">Onboarding</span>
+            <span class="tag">HR Ops</span>
+            <span class="tag">Engagement</span>
+          </div>
+        </article>
+        <article class="card fade-up" style="grid-column:span 6">
+          <h3>Certifications</h3>
+          <p>SHRM‑CP (in progress), LinkedIn Talent Insights, Excel for People Analytics, POSH Compliance.</p>
+          <div>
+            <span class="tag">SHRM</span>
+            <span class="tag">People Analytics</span>
+            <span class="tag">Compliance</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-sub">Tools and capabilities I use to move fast and hire well.</p>
+      <div class="cards">
+        <article class="card fade-up">
+          <h3>Recruitment</h3>
+          <p>Job design, sourcing, screening, competency‑based interviews, salary benchmarking, and offer closure.</p>
+          <div class="tag">ATS</div> <div class="tag">Boolean Search</div> <div class="tag">Interview Plans</div>
+        </article>
+        <article class="card fade-up">
+          <h3>HR Operations</h3>
+          <p>Policy, HRIS, payroll coordination, leave & attendance, audits, and compliance documentation.</p>
+          <div class="tag">HRIS</div> <div class="tag">Payroll</div> <div class="tag">Compliance</div>
+        </article>
+        <article class="card fade-up">
+          <h3>Engagement</h3>
+          <p>Onboarding programs, L&D calendars, recognition, pulse surveys, and culture initiatives.</p>
+          <div class="tag">Onboarding</div> <div class="tag">L&D</div> <div class="tag">Surveys</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+      <p class="section-sub">Roles where I shipped results.</p>
+      <div class="timeline">
+        <div class="role fade-up">
+          <h4>HR Officer • Acme Tech</h4>
+          <div class="meta">Jan 2023 – Present · Hyderabad · Technology</div>
+          <ul>
+            <li>Reduced time‑to‑hire by 22% by revamping the interview loop and SLAs.</li>
+            <li>Launched a structured onboarding that lifted 90‑day retention by 14%.</li>
+            <li>Implemented HRIS workflows for faster approvals and cleaner data.</li>
+          </ul>
+        </div>
+        <div class="role fade-up">
+          <h4>HR Executive • Nimbus Retail</h4>
+          <div class="meta">Aug 2020 – Dec 2022 · Bengaluru · Retail</div>
+          <ul>
+            <li>Owned 30+ requisitions/quarter across Sales, Ops, and CX.</li>
+            <li>Built an employee referral program that drove 28% of hires.</li>
+            <li>Coordinated payroll & compliance for 200+ employees.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS / CASES -->
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-sub">A few initiatives that show how I work.</p>
+
+      <div class="project fade-up">
+        <img src="https://images.unsplash.com/photo-1557800636-894a64c1696f?q=80&w=1200&auto=format&fit=crop" alt="Hiring dashboard screenshot placeholder" />
+        <div>
+          <h3>Hiring Dashboard & SLA Tracker</h3>
+          <p>Built a lightweight dashboard in Google Sheets + Apps Script to track funnel metrics, bottlenecks, and SLA breaches across requisitions.</p>
+          <ul>
+            <li>Result: 18% faster feedback cycles; weekly visibility for stakeholders.</li>
+            <li>Stack: Sheets, Apps Script, Zapier, Slack webhooks.</li>
+          </ul>
+          <a class="btn" href="#" onclick="alert('Demo link placeholder – replace with your sheet URL');return false;">View demo</a>
+        </div>
+      </div>
+
+      <div class="project fade-up">
+        <div>
+          <h3>Onboarding in a Box</h3>
+          <p>Created day‑0 to day‑30 templates: pre‑boarding emails, buddy program, 30/60/90 plan, and survey touchpoints.</p>
+          <ul>
+            <li>Result: 92% onboarding CSAT; 14% improvement in 90‑day retention.</li>
+            <li>Stack: Notion, Forms, Gmail templates.</li>
+          </ul>
+          <a class="btn" href="#" onclick="alert('Case study placeholder – replace with your Notion link');return false;">Read case study</a>
+        </div>
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop" alt="Onboarding welcome kit placeholder" />
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <h2 class="section-title">What colleagues say</h2>
+      <p class="section-sub">References available on request.</p>
+      <div class="quotes">
+        <blockquote class="quote fade-up">Priyanka Dravid rebuilt our hiring loop and gave leaders clarity on what ‘good’ looks like.”<div class="who">— Engineering Manager</div></blockquote>
+        <blockquote class="quote fade-up">“Organized, empathetic, and data‑driven. HR processes finally felt effortless.”<div class="who">— Operations Lead</div></blockquote>
+        <blockquote class="quote fade-up">“Our onboarding went from chaos to consistent, with great feedback scores.”<div class="who">— People Partner</div></blockquote>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">Open to HR roles in tech‑forward teams.</p>
+      <div class="contact-card fade-up">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-size:20px;font-weight:800">Let’s talk</div>
+            <div style="color:var(--muted)">Email me or grab a quick intro slot.</div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <a class="btn primary" href="mailto:dravidpriyanka22@gmail.com">Email</a>
+            <a class="btn" href="#" onclick="alert('Replace with your Calendly/Google Meet link');return false;">Book intro</a>
+            <a class="btn" href="resume.pdf" download>Download résumé</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div>© <span id="yr"></span> Priyanka Dravid · Built with ❤︎</div>
+      <div style="display:flex;gap:10px">
+        <a class="chip" href="#" onclick="alert('Replace with LinkedIn URL');return false;" aria-label="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8.5h4V24h-4V8.5zM8.98 8.5h3.84v2.11h.05c.53-1 1.83-2.11 3.76-2.11 4.02 0 4.76 2.65 4.76 6.09V24h-4v-7.22c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V24h-4V8.5z"/></svg>
+          LinkedIn
+        </a>
+        <a class="chip" href="#" onclick="alert('Replace with GitHub/Portfolio link');return false;" aria-label="GitHub"> 
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.5c0 4.85 3.14 8.96 7.49 10.41.55.1.75-.24.75-.53 0-.26-.01-1.12-.02-2.04-3.05.66-3.69-1.31-3.69-1.31-.5-1.27-1.22-1.61-1.22-1.61-.99-.67.07-.66.07-.66 1.1.08 1.68 1.12 1.68 1.12.98 1.68 2.58 1.2 3.21.92.1-.71.38-1.2.68-1.48-2.43-.28-4.98-1.22-4.98-5.42 0-1.2.43-2.18 1.12-2.95-.11-.28-.49-1.4.11-2.91 0 0 .92-.3 3.02 1.12A10.5 10.5 0 0 1 12 6.84c.93 0 1.86.12 2.73.35 2.1-1.42 3.02-1.12 3.02-1.12.6 1.51.22 2.63.11 2.91.69.77 1.12 1.75 1.12 2.95 0 4.21-2.55 5.14-4.99 5.41.39.33.73.98.73 1.98 0 1.43-.01 2.58-.01 2.93 0 .29.2.64.76.53 4.34-1.45 7.48-5.56 7.48-10.41C23.02 5.24 18.27.5 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Theme setup: prefers + localStorage
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const saved = localStorage.getItem('theme');
+    const html = document.documentElement;
+    function applyTheme(mode){
+      if(mode === 'light'){ html.classList.add('light'); document.getElementById('moon').style.display='none'; document.getElementById('sun').style.display='inline'; document.getElementById('themeLabel').textContent='Light'; }
+      else { html.classList.remove('light'); document.getElementById('sun').style.display='none'; document.getElementById('moon').style.display='inline'; document.getElementById('themeLabel').textContent='Dark'; }
+    }
+    applyTheme(saved ? saved : (prefersDark ? 'dark' : 'light'));
+    document.getElementById('themeToggle').addEventListener('click',()=>{
+      const isLight = html.classList.contains('light');
+      applyTheme(isLight ? 'dark' : 'light');
+      localStorage.setItem('theme', isLight ? 'dark' : 'light');
+    });
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('reveal'); io.unobserve(e.target);} });
+    }, {threshold: .15});
+    document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>
